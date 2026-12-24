@@ -1,0 +1,13 @@
+rootPageId: 1
+base: /
+websiteTitle: TYPO3
+dependencies:
+  - local/site-package
+languages:
+  - title: English
+    enabled: true
+    languageId: 0
+    base: /
+    locale: en_US.UTF-8
+    navigationTitle: English
+    flag: en-us-gb

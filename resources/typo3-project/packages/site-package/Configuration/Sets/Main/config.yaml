@@ -1,0 +1,4 @@
+name: local/site-package
+label: Local site package
+dependencies:
+  - typo3/fluid-styled-content

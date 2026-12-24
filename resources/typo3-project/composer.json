@@ -1,0 +1,38 @@
+{
+  "name": "local/typo3-project",
+  "description": "Standalone local TYPO3 installation",
+  "type": "project",
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "php": "~8.5.0",
+    "friendsoftypo3/content-blocks": "2.4.10",
+    "local/site-package": "1.0.0",
+    "typo3/cms-backend": "14.3.14",
+    "typo3/cms-core": "14.3.14",
+    "typo3/cms-filelist": "14.3.14",
+    "typo3/cms-fluid-styled-content": "14.3.14",
+    "typo3/cms-install": "14.3.14",
+    "typo3/cms-rte-ckeditor": "14.3.14"
+  },
+  "repositories": [
+    {
+      "type": "path",
+      "url": "packages/site-package",
+      "options": {
+        "reference": "config"
+      }
+    }
+  ],
+  "config": {
+    "allow-plugins": {
+      "typo3/class-alias-loader": true,
+      "typo3/cms-composer-installers": true
+    },
+    "sort-packages": true
+  },
+  "extra": {
+    "typo3/cms": {
+      "web-dir": "public"
+    }
+  }
+}

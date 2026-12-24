@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2172" height="724" viewBox="0 0 2172 724" role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif">
+  <title id="title">From the Studio North frontend to editable TYPO3 content</title>
+  <desc id="description">The website on the left shows an architectural introduction and three project cards. Arrows lead through Shorty TYPO3 Exporter to the TYPO3 Home page with editable Page intro, Text and image and Project cards elements. A developer implements the mapping. The CLI handles setup and approved assets.</desc>
+  <defs>
+    <g id="window">
+      <rect x="0" y="59" width="776" height="607" fill="none" stroke="#000" stroke-width="3"/>
+      <path d="M0 101.5h776" stroke="#000" stroke-width="3"/>
+      <circle cx="36" cy="80" r="7.5"/>
+      <circle cx="62" cy="80" r="7.5"/>
+      <circle cx="88" cy="80" r="7.5"/>
+    </g>
+    <pattern id="concrete" patternUnits="userSpaceOnUse" width="63" height="46" patternTransform="skewY(-31)">
+      <path fill="#dedede" d="M0 0h63v46H0z"/>
+      <circle cx="17" cy="11" r="1.8" fill="#505050"/>
+      <circle cx="47" cy="36" r="1.4" fill="#555"/>
+      <circle cx="10" cy="33" r=".9" fill="#999"/>
+      <circle cx="54" cy="14" r=".9" fill="#999"/>
+    </pattern>
+    <pattern id="side" patternUnits="userSpaceOnUse" width="46" height="46" patternTransform="skewY(34)">
+      <path fill="#999" d="M0 0h46v46H0z"/>
+      <circle cx="13" cy="14" r="1.8" fill="#222"/>
+      <circle cx="35" cy="37" r="1.5" fill="#333"/>
+    </pattern>
+    <clipPath id="facade"><path d="M280 175h506.5v295H280z"/></clipPath>
+    <g id="caption" stroke="#888" stroke-width="11">
+      <path d="M0 620h189M0 639h145"/>
+    </g>
+    <g id="arrow" fill="none" stroke="#000" stroke-width="6" stroke-linejoin="round">
+      <path d="M0 362h58m-13-14 13 14-13 14"/>
+    </g>
+    <g id="element">
+      <rect width="586" height="98" fill="#fff" stroke="#000" stroke-width="3"/>
+      <circle cx="31" cy="31" r="4.5"/><circle cx="50" cy="31" r="4.5"/>
+      <circle cx="31" cy="49" r="4.5"/><circle cx="50" cy="49" r="4.5"/>
+      <circle cx="31" cy="67" r="4.5"/><circle cx="50" cy="67" r="4.5"/>
+      <path d="M518 68l2-11 28-28q3-3 6 0l4 4q3 3 0 6l-28 28zM520 57l10 10m11-31 10 10" fill="none" stroke="#000" stroke-linejoin="round" stroke-width="3.6"/>
+    </g>
+  </defs>
+
+  <rect width="2172" height="724" fill="#fff"/>
+  <g>
+    <use href="#window" x="12"/>
+    <path d="M12 169h776" stroke="#000" stroke-width="2.7"/>
+    <path d="M50 153l27-35 13 17-14 18zM80 153l25-32 23 32z"/>
+    <path d="M515 136h58m34 0h58m34 0h58" stroke="#888" stroke-width="11"/>
+    <text x="47" y="265" font-size="63" font-weight="700" textLength="379" lengthAdjust="spacingAndGlyphs" stroke="#000" stroke-width="2">Studio North</text>
+    <path d="M50 305h307M50 334h258M50 363h208" stroke="#858585" stroke-width="12"/>
+    <path d="M50 397h158v37H50z" fill="#d71920"/>
+
+    <g clip-path="url(#facade)">
+      <path d="M290 459l162-69v90H290z" fill="#181818"/>
+      <path d="M290 480v-22l158-66v88h-16v-43l-112 43z" fill="url(#concrete)" stroke="#000" stroke-width="2"/>
+      <path d="M405 396l260-152 124 78v154H449v-64z" fill="#222" stroke="#000" stroke-width="2.4"/>
+      <path d="M468 386l188-102 133 75v118H468z" fill="#0c0c0c" stroke="#000" stroke-width="3"/>
+      <path d="M560 411q17-61 91-91v54z" fill="#bcbcbc"/>
+      <path d="M468 385v86m51-111v67m41-89v72m43-95v80m50-108v88m52-61v46" stroke="#777" stroke-width="3"/>
+      <path d="M519 382v41m41-65v49m43-73v52m50-74v57" stroke="#fff" stroke-width="3"/>
+      <path d="M405 347l260-163 124 85v58l-124-77-260 146z" fill="url(#concrete)" stroke="#000" stroke-width="2.5"/>
+      <path d="M665 184l124 85v58l-124-77z" fill="url(#side)" stroke="#000" stroke-width="2.3"/>
+      <path d="M478 442l260-112 51 31v117h-51v-54l-178 54h-82z" fill="url(#concrete)" stroke="#111" stroke-width="2.2"/>
+      <path d="M738 330l51 31v117h-51z" fill="url(#side)" stroke="#111" stroke-width="2.2"/>
+    </g>
+
+    <g transform="translate(34 492)">
+      <path d="M0 0h228v108H0z" fill="#e8e8e8"/>
+      <path d="M0 78l65-27 53 7 30-12 38 23 14-5 28 12v32H0z" fill="#9c9c9c"/>
+      <circle cx="183" cy="26.5" r="18.5" fill="#d71920"/>
+      <path d="M0 66l87-49 90 68 51 23H0z" fill="#0c0c0c"/>
+      <path d="M87 20l-4 12 1 11-16 24 22-12 71 40-28-33 4-1z" fill="#fff"/>
+    </g>
+    <g transform="translate(288 492)">
+      <path d="M0 0h228v108H0z" fill="#e8e8e8"/>
+      <path d="M0 61l22-7 32 10 50-8 43 14 21-7 14 6 22-14 24 13v40H0z" fill="#aaa"/>
+      <circle cx="153" cy="32" r="18.5" fill="#d71920"/>
+      <path d="M0 79l44-12 23-14 15 6 27-22 31 30 14-3 36 24 38 12v8H0z" fill="#0c0c0c"/>
+      <path d="M37 88l30-32 14 6-29 25 3-6zm50 7 21-30-2-9 4-15 31 34-17-3 3 13-12-4zm56-25 10-4 10 15z" fill="#fff"/>
+    </g>
+    <g transform="translate(542 492)">
+      <path d="M0 0h228v108H0z" fill="#e8e8e8"/>
+      <path d="M0 59l24-7 12 1 21-11 38 12 50 4 24 5 38-9 21 6v48H0z" fill="#999"/>
+      <circle cx="187" cy="30" r="18.5" fill="#d71920"/>
+      <path d="M0 84l92-31 40-21 54 35 13-2 29 14v29H0z" fill="#0c0c0c"/>
+      <path d="M43 98l100-27-12-5-21-2 28-12-3-7 51 27-55 13-16 14z" fill="#fff"/>
+    </g>
+    <use href="#caption" x="34"/><use href="#caption" x="288"/><use href="#caption" x="542"/>
+  </g>
+
+  <use href="#arrow" x="807"/>
+  <rect x="884" y="251" width="404" height="222"/>
+  <g fill="#fff" stroke="#fff" font-weight="700">
+    <text x="918" y="357" font-size="84" textLength="270" lengthAdjust="spacingAndGlyphs" stroke-width="3.5">Shorty</text>
+    <text x="916" y="418" font-size="46" textLength="349" lengthAdjust="spacingAndGlyphs" stroke-width="1.5">TYPO3 Exporter</text>
+  </g>
+  <use href="#arrow" x="1307"/>
+
+  <g>
+    <path d="M1384 102h776v564h-776z" fill="#eee"/>
+    <path d="M1384 102h138v564h-138z"/>
+    <path d="M1384 288h138v80h-138z" fill="#d71920"/>
+    <use href="#window" x="1384"/>
+    <path fill="#fff" d="M1447 128q-20 1-21 10c-1 8 11 41 21 41 5 0 13-8 18-16-9 1-20-24-18-35zm10 0c-4 2 5 26 11 26 4 0 10-14 10-21 0-5-10-7-21-5z"/>
+    <g fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round">
+      <path d="M1428 242l25-22 25 22m-44-5v29h38v-29m-23 29v-13h8v13"/>
+      <path d="M1434 304h38v47h-38zM1442 316h22m-22 10h22m-22 10h22"/>
+      <path d="M1428 389h50v41h-50zM1428 428l15-14 10 7 11-13 14 13"/>
+      <circle cx="1444" cy="401" r="3" fill="#fff" stroke="none"/>
+      <path d="M1428 511v-40h16l6 8h28v32zM1428 479h22"/>
+      <path d="M1448 550h10l2 6 6 3 6-2 5 9-5 4v7l5 4-5 9-6-2-6 3-2 7h-10l-2-7-6-3-6 2-5-9 5-4v-7l-5-4 5-9 6 2 6-3z"/>
+      <circle cx="1453" cy="574" r="8"/>
+    </g>
+    <text x="1561" y="208" font-size="78" font-weight="700" textLength="213" lengthAdjust="spacingAndGlyphs" stroke="#000" stroke-width="3">Home</text>
+    <use href="#element" x="1552" y="255"/>
+    <use href="#element" x="1552" y="378"/>
+    <use href="#element" x="1552" y="501"/>
+    <g fill="none" stroke="#000" stroke-width="4" stroke-linejoin="round">
+      <path d="M1653 278h30l17 17v35h-47zM1683 278v17h17M1664 295h13m-13 10h25m-25 10h25"/>
+      <path d="M1646 405h63v42h-63zM1646 442l18-16 11 7 16-16 18 17"/>
+      <circle cx="1660" cy="415" r="3.5" fill="#000" stroke="none"/>
+      <rect x="1653" y="524" width="23" height="23" rx="3"/>
+      <rect x="1684" y="524" width="23" height="23" rx="3"/>
+      <rect x="1653" y="555" width="23" height="23" rx="3"/>
+      <rect x="1684" y="555" width="23" height="23" rx="3"/>
+    </g>
+    <g font-size="40" font-weight="700" stroke="#000" stroke-width="1">
+      <text x="1745" y="317" textLength="186" lengthAdjust="spacingAndGlyphs">Page intro</text>
+      <text x="1745" y="440" textLength="275" lengthAdjust="spacingAndGlyphs">Text and image</text>
+      <text x="1745" y="563" textLength="247" lengthAdjust="spacingAndGlyphs">Project cards</text>
+    </g>
+  </g>
+</svg>
