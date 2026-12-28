@@ -1,4 +1,4 @@
-# Quickstart with Shorty Starter Kit v0.2.0
+# Quickstart with Shorty Starter Kit v0.2.1
 
 Build a two-slide Shorty page, implement its editable counterpart in a local TYPO3 installation and verify the five production files. You can complete the integration manually. An AI agent is optional.
 
@@ -9,7 +9,7 @@ Use Git and Node.js 24 or later. Run directly from a full checkout. No npm insta
 For the published release use the commands below from a fresh parent directory. If reviewing an unpacked candidate, use the supplied directory in place of the clone. Substitute its actual directory name in both exporter `cd` commands.
 
 ```sh
-git clone --branch v0.1.0 https://github.com/francisweber/Shorty-TYPO3-Exporter.git
+git clone --branch v0.1.1 https://github.com/francisweber/Shorty-TYPO3-Exporter.git
 cd Shorty-TYPO3-Exporter
 node bin/shorty-typo3.js --help
 ```
@@ -20,13 +20,13 @@ node bin/shorty-typo3.js --help
 
 ### Build a two-slide page
 
-Start inside the exporter checkout. Use free sibling names for all projects. The [Starter Kit](https://github.com/francisweber/Shorty-Starter-Kit/tree/v0.2.0) brings in Button and Icon when you select Slider. Use the verified [Core 2.1.0 installation commit](https://github.com/francisweber/Shorty-Core/commit/a3749d58821ec74871874a7ce1436e56e9e65e0e).
+Start inside the exporter checkout. Use free sibling names for all projects. The [Starter Kit](https://github.com/francisweber/Shorty-Starter-Kit/tree/v0.2.1) brings in Button and Icon when you select Slider. Use the verified [Core 2.2.0 installation commit](https://github.com/francisweber/Shorty-Core/commit/cf8ce51e8b3c9bf7b135e9b4502effd531ccb7e5).
 
 ```sh
 cd ..
 git clone --no-checkout https://github.com/francisweber/Shorty-Core.git core-bootstrap
-git -C core-bootstrap checkout --detach a3749d58821ec74871874a7ce1436e56e9e65e0e
-git clone --branch v0.2.0 --depth 1 https://github.com/francisweber/Shorty-Starter-Kit.git Shorty-Starter-Kit
+git -C core-bootstrap checkout --detach cf8ce51e8b3c9bf7b135e9b4502effd531ccb7e5
+git clone --branch v0.2.1 --depth 1 https://github.com/francisweber/Shorty-Starter-Kit.git Shorty-Starter-Kit
 mkdir demo
 node core-bootstrap/bin/shorty.js init demo
 cd demo
@@ -34,16 +34,19 @@ npm ci
 npm exec -- shorty image build
 ```
 
-Set `site.url` in `shorty.config.json` to `https://example.test/` for this local example. Review the first command before running the second.
+Set only `site.url` in `shorty.config.json` to `https://example.test/` for this local example. Keep the generated `site.homePage` and `site.notFoundPage` assignments. Review the installation preview before running the second command.
 
 ```sh
 npm exec -- shorty install starter-kit --source ../Shorty-Starter-Kit --components slider --dry-run
 npm exec -- shorty install starter-kit --source ../Shorty-Starter-Kit --components slider
 ```
 
-For this English example set the document language to `lang="en-US"` in `layouts/base.tpl`. In this **fresh demo only**, put the following instance on a real page. The development Component Page is excluded from production.
+Stop any running Shorty development server before building. For this English example set the document language to `lang="en-US"` in `layouts/base.tpl`. In this **fresh demo only**, set the error page copy to English and put the two-slide instance on the home page. Both slides matter here. A single slide omits the navigation buttons and their icons. The development Component Page is excluded from production.
 
 ```sh
+cat >data/pages/not-found/page.json <<'EOF'
+{"title":"Page not found","description":"We could not find this page.","homeLabel":"Back to home"}
+EOF
 mkdir -p data/pages/home/components
 cat >pages/home/home.tpl <<'EOF'
 {% extends 'layouts/base.tpl' %}
@@ -74,7 +77,9 @@ npm exec -- shorty validate
 npm exec -- shorty build --component-css
 ```
 
-Check `dist/home.html` through a local static server. The static page uses the bundle. Inspect the three additional component stylesheets, Foundation stylesheet and slider module under `dist/assets/`. The page entry simply imports the module. The TYPO3 version can load the module directly.
+Serve the finished `dist/` directory with a static HTTP server. Check `/` (`index.html`) and `/404.html` including the home link. A direct request for the file can return 200. Only a missing URL tests the 404 response. The page ID stays `home` in templates, data and `assets/pages/home.js`. Existing projects can use other routes.
+
+The static page uses the bundle. Inspect the three additional component stylesheets, Foundation stylesheet and slider module under `dist/assets/`. The page entry simply imports the module. The TYPO3 version can load the module directly. If you run `shorty serve`, stop it and repeat the production build with `--component-css` before transfer. The development output can replace these files. See [production inventory](EXPORT-RULES.md#production-inventory) for an optional JSON check.
 
 ### Prepare TYPO3
 
@@ -85,7 +90,7 @@ cd ../Shorty-TYPO3-Exporter
 node bin/shorty-typo3.js init --target ../demo-typo3
 ```
 
-Open the reported local URLs. Use the private password file from the output. Review the [example mapping](EXPORT-RULES.md#2-plan-the-mapping). Implement the [manual slider example](EXPORT-RULES.md#manual-slider-example) in the target. An [example integration prompt](EXPORT-RULES.md#example-integration-prompt) is available if you choose to work with an AI agent.
+Open the reported local URLs. Use the private password file from the output. Review the [example mapping](EXPORT-RULES.md#2-plan-the-mapping). Implement the [manual slider example](EXPORT-RULES.md#manual-slider-example) in the target. For a complete website, use the Shorty error page as the design for an [editable TYPO3 error page](TYPO3-STANDARD-PROFILE.md#error-pages). This is a separate integration step and adds no file to the five demo assignments. An [example integration prompt](EXPORT-RULES.md#example-integration-prompt) is available if you choose to work with an AI agent.
 
 ### Transfer the five files
 
@@ -123,6 +128,6 @@ From the exporter root run `node --test` with Git available. The 53 tests use te
 
 The target is a local development environment. Check current security advisories, access, environment settings and backups before any production use. Select a compatible release rather than silently updating the pinned TYPO3 major version.
 
-Keep upstream notices with copied code, including the [Starter Kit license](https://github.com/francisweber/Shorty-Starter-Kit/blob/v0.2.0/LICENSE) and applicable [Core notices](https://github.com/francisweber/Shorty-Core/blob/a3749d58821ec74871874a7ce1436e56e9e65e0e/THIRD-PARTY-NOTICES.md). Check rights to media independently.
+Keep upstream notices with copied code, including the [Starter Kit license](https://github.com/francisweber/Shorty-Starter-Kit/blob/v0.2.1/LICENSE) and applicable [Core notices](https://github.com/francisweber/Shorty-Core/blob/157bb20c1d3f5deb50ed2d20020a47b681655302/THIRD-PARTY-NOTICES.md). Check rights to media independently.
 
 [Return to the README](../README.md).

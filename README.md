@@ -34,16 +34,16 @@ The **command-line tool** sets up TYPO3 and transfers approved assets. **You dec
 
 ## Get started
 
-Build a two-slide page with the Shorty Starter Kit. Then open TYPO3, edit a slide and change the order. The [Quick Start Guide](docs/QUICKSTART.md) walks you through the entire example.
+Build a two-slide page with the Shorty Starter Kit. Map the slider to a TYPO3 Content Block, implement its Fluid template and transfer the approved assets. Then edit and reorder slides in TYPO3. The [Quick Start Guide](docs/QUICKSTART.md) walks you through the entire example.
 
 **Already have a Shorty frontend?** Start with the [integration instructions](docs/EXPORT-RULES.md).
 
 ## Installation
 
-Use Git and Node.js 24 or later on a local POSIX filesystem. A new TYPO3 site needs Docker and stable DDEV 1.25.6 or later. See the [full requirements](docs/QUICKSTART.md#install). Cloning requires the published v0.1.0 tag.
+Use Git and Node.js 24 or later on a local POSIX filesystem. A new TYPO3 site needs Docker and stable DDEV 1.25.6 or later. See the [full requirements](docs/QUICKSTART.md#install). Cloning requires the published v0.1.1 tag.
 
 ```sh
-git clone --branch v0.1.0 https://github.com/francisweber/Shorty-TYPO3-Exporter.git
+git clone --branch v0.1.1 https://github.com/francisweber/Shorty-TYPO3-Exporter.git
 cd Shorty-TYPO3-Exporter
 node bin/shorty-typo3.js --help
 ```
@@ -53,7 +53,8 @@ Run the exporter directly from the checkout. No npm install or AI account is req
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md) — How the frontend, exporter and CMS work together
-- [Integration instructions](docs/EXPORT-RULES.md) — Component mapping, editorial permissions and acceptance checks
+- [Integration instructions](docs/EXPORT-RULES.md) — Component mapping, implementation and acceptance checks
+- [TYPO3 standard profile](docs/TYPO3-STANDARD-PROFILE.md) — Recommended roles, editorial workflows and site operations
 - [TYPO3 setup](docs/TYPO3-INIT.md) — Initialize and restore a local site
 - [Asset transfer](docs/ASSET-TRANSFER.md) — Preview, approve, update and recover files
 

@@ -19,7 +19,7 @@ node bin/shorty-typo3.js init --target ../demo-typo3
 3. The shell launcher passes credentials via standard input and environment to native `typo3 setup` with Apache and no sample site. A PHP bootstrap inside the generated project uses TYPO3's database connection to insert a single Home page in an **empty** pages table. Its UID must be 1 for the supplied configuration. Do not run these helpers against another site.
 4. The CLI refreshes caches, checks the rendered Home heading and Main wrapper, requests the backend and writes `installation.json`. Check the URLs in the JSON output and sign in separately to verify the backend. A successful HTTP request alone does not establish a successful login.
 
-The result is one local Development site with English as the default language (`en_US.UTF-8`), site identifier `main`, site set `local/site-package`, PAGEVIEW, Fluid Styled Content and an empty Main area. No demo records or additional editorial users are created. Adapt languages and editorial access after the content model and page tree are agreed. See the [editorial profile](EXPORT-RULES.md#editorial-access).
+The result is one local Development site with English as the default language (`en_US.UTF-8`), site identifier `main`, site set `local/site-package`, PAGEVIEW, Fluid Styled Content and an empty Main area. No demo records or additional editorial users are created. After agreeing on the content model and page tree, use the [TYPO3 standard profile](TYPO3-STANDARD-PROFILE.md) to plan languages, access and site operations. The developer [configures permissions](EXPORT-RULES.md#editorial-access) in the target. `init` does not apply the profile.
 
 | Component | Target |
 |---|---|

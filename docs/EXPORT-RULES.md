@@ -11,7 +11,7 @@ A developer can follow these steps directly. An AI agent can assist with interpr
 
 ## 2. Plan the mapping
 
-Follow the [Core component boundaries](https://github.com/francisweber/Shorty-Core/blob/a3749d58821ec74871874a7ce1436e56e9e65e0e/docs/03-component-system.md#34-component-boundaries-and-partials). In the integration plan record each editorial area, including inline sections without a registered component. Identify the page, source path or instance, purpose, target and reason, independent or nested placement, parent, layout area, order, owner and related records. Equivalent cases can share a row if each use remains identifiable.
+Follow the [Core component boundaries](https://github.com/francisweber/Shorty-Core/blob/157bb20c1d3f5deb50ed2d20020a47b681655302/docs/03-component-system.md#34-component-boundaries-and-partials). In the integration plan record each editorial area, including inline sections without a registered component. Identify the page, source path or instance, purpose, target and reason, independent or nested placement, parent, layout area, order, owner and related records. Equivalent cases can share a row if each use remains identifiable.
 
 | Source in the demo | Purpose | Native structure and reason | Placement | Data owner |
 |---|---|---|---|---|
@@ -44,7 +44,7 @@ Reuse fields only when their semantics, storage, cardinality, access and output 
 
 ### Flexible content contracts
 
-Preserve the [supported states](https://github.com/francisweber/Shorty-Core/blob/a3749d58821ec74871874a7ce1436e56e9e65e0e/docs/03-component-system.md#required-fields-and-flexible-content). A filled design is one example. Technical inputs such as a responsive image hint can come from the template. Do not copy every schema `required` entry into TCA. Require editorial values for a real semantic or business reason. Describe when conditional requirements apply.
+Preserve the [supported states](https://github.com/francisweber/Shorty-Core/blob/157bb20c1d3f5deb50ed2d20020a47b681655302/docs/03-component-system.md#required-fields-and-flexible-content). A filled design is one example. Technical inputs such as a responsive image hint can come from the template. Do not copy every schema `required` entry into TCA. Require editorial values for a real semantic or business reason. Describe when conditional requirements apply.
 
 - Keep optional parts optional. Validate populated values. Distinguish missing, empty, whitespace-only and invalid inputs from valid false or zero values. A decorative image can have empty alt text. An informative one needs an appropriate alternative. Preserve the difference between inherited and overridden metadata.
 - Carry over effective defaults. The Shorty resolver does not populate schema defaults. Do not derive defaults from examples or silently change old records. Set collection limits for a stated reason.
@@ -70,15 +70,17 @@ Read actual layouts, slots, sections, shared objects and page data. Separate sta
 
 Use stable identifiers and column positions. Main can stay at `colPos=0` across standard and Hero layouts. A separate Hero is a layout area, not necessarily a component. An empty area contributes no wrapper or extra space. Never delete or migrate records implicitly when switching layouts.
 
-Use native menu, breadcrumb and language processors, active ancestors, page titles and native links. Agree menu roots, depth, visibility, missing-translation policy and footer ownership. Use shared records, site settings, inherited areas or FAL only when they serve a real editorial purpose. Test language-aware caches and navigation title changes. Preserve the mobile menu's single link structure where applicable, keyboard focus, expanded state, Escape handling, resizing and access without JavaScript.
+Use native menu, breadcrumb and language processors, active ancestors, page titles and native links. Agree menu roots, depth, visibility, missing-translation policy and footer ownership. Map [shared editorial values](TYPO3-STANDARD-PROFILE.md#global-company-information) to their owners. Reserve site settings for technical configuration. Test language-aware caches and navigation title changes. Preserve the mobile menu's single link structure where applicable, keyboard focus, expanded state, Escape handling, resizing and access without JavaScript.
+
+Map the actual home route and any custom paths to the TYPO3 page tree. Use the Shorty [404 design](https://github.com/francisweber/Shorty-Core/blob/157bb20c1d3f5deb50ed2d20020a47b681655302/docs/04-data-and-rendering.md#website-404-page) for an editable page. Set the site's 404 handler to `Page` and select that page in [native error handling](https://docs.typo3.org/m/typo3/reference-coreapi/14.3/en-us/ApiOverview/SiteHandling/ErrorHandling/Index.html). Exclude it from navigation, indexing and the XML sitemap. Verify the [response at a missing URL](TYPO3-STANDARD-PROFILE.md#error-pages).
 
 ### Grids and collections
 
-Keep components usable directly in a page area. Apply the existing [Foundation conventions](https://github.com/francisweber/Shorty-Core/blob/a3749d58821ec74871874a7ce1436e56e9e65e0e/CONVENTIONS.md#foundation-before-component-proliferation) and [integration boundary](https://github.com/francisweber/Shorty-Core/blob/a3749d58821ec74871874a7ce1436e56e9e65e0e/docs/02-architecture.md#integration-into-frontend-frameworks). Avoid parallel grid systems or project-specific patches to Core.
+Keep components usable directly in a page area. Apply the existing [Foundation conventions](https://github.com/francisweber/Shorty-Core/blob/157bb20c1d3f5deb50ed2d20020a47b681655302/CONVENTIONS.md#foundation-before-component-proliferation) and [integration boundary](https://github.com/francisweber/Shorty-Core/blob/157bb20c1d3f5deb50ed2d20020a47b681655302/docs/02-architecture.md#integration-into-frontend-frameworks). Avoid parallel grid systems or project-specific patches to Core.
 
 - For approved editorial grids use one stable collection per column, with multiple allowed records where needed. Map approved width profiles to existing Shorty classes. Width changes must not reassign records. For a different column count create a new grid and move content intentionally. Do not nest editorial grids inside one another. CSS Grid or subgrid within a component remains a separate concern.
 - Use native forms for child creation, editing and sorting. A schematic backend preview need not provide free drag-and-drop zones. For homogeneous repeated items prefer an appropriate collection. Preserve intended empty tracks in partially occupied grids without inserting redundant content wrappers. Suppress entirely empty grids.
-- Apply container width and outer spacing once, then the intended gutters and inner component spacing. For an optional image or text half, remove the absent column and retain intended reading widths. Check narrow containers as well as viewport breakpoints. Preserve existing container queries. Request any design correction at the source.
+- Apply container width and outer spacing once, then the intended gutters and inner component spacing. For an optional image or text half, remove the absent column and retain intended reading widths. Check narrow containers as well as viewport breakpoints. Preserve existing container queries. Request any design correction at the source. For [optional project utilities](https://github.com/francisweber/Shorty-Core/blob/157bb20c1d3f5deb50ed2d20020a47b681655302/CONVENTIONS.md#optional-project-utilities), map only agreed spacing or background choices to existing classes. Default to the approved design. A zero margin cannot cancel a parent gap.
 - Name every sortable parent field and child relation. Test **pure reordering** twice on a warm cache, including reversing the order with no scalar changes. A changed child order can leave the stored parent count unchanged. Compare persisted order and the next anonymous response. Test create, edit, hide, delete, no-op save, languages and unrelated pages. Where native invalidation fails, approve a scoped site-package fix comparing persisted ordered IDs before and after the operation and invalidating only affected page caches. Retest on upgrades. Never use a global flush to pass this check.
 
 ## 4. Configure the editorial environment
@@ -91,28 +93,35 @@ Distinguish three controls. Group project blocks in their own native wizard cate
 
 ### Editorial access
 
-Use a single site by default. Configure groups after the tree, layouts, content and storage are known. Map these responsibilities to real project branches and approved fields.
+Use a single site by default. Agree on the [roles and protected pages](TYPO3-STANDARD-PROFILE.md#roles-and-permissions) once the tree, layouts, content and storage are known. Record the permitted operations per branch and role. Check existing assignments before changing anything.
 
-| Task | Editor | Managing editor | Administrator |
-|---|---|---|---|
-| Modules | Page layout, preview, media, personal settings as needed | Same, with approved page editing | System, accounts and access administration |
-| Content | Create, edit, copy, reorder, hide allowed records and collection items | Same plus explicitly delegated shared content | Technical and exceptional changes |
-| Pages | Read assigned tree and maintain its content | Create standard pages in allowed branches, edit approved titles, navigation, slug, description, media, visibility and layout choices | Delete pages, move to another parent, change architecture |
-| Files | Read approved originals and documents, upload to assigned folders, edit relation metadata | Same plus delegated folders | Storage, mount and policy changes |
-| Publication | Maintain authorized live content | Manage start and end times for approved pages and records | System settings and exceptions |
-
-1. Inspect existing groups first. With both native templates absent use `ddev typo3 setup:begroups:default --no-interaction --groups Both`. For one missing template use `--groups Editor` or `--groups 'Advanced Editor'`. Narrow template grants and mounts in backend group administration. Group permissions add up. Managing editors may inherit the restricted editor group and receive explicit additions.
-2. Select DB mounts. Set owners, groups and page permissions for the appropriate branches. Editors need page read and edit-content permission. Reserve page table writes, edit-page and create-page rights for designated roles. Review permissions inherited by new pages, including `TCEMAIN.permissions`. Moving between parents needs source deletion and destination creation. Reserve deletion and this move for administrators. Limit system maintainer access separately.
-3. Grant only required modules, tables, CTypes, languages and fields. Use TCA exclusion and explicit field rights where needed, for example slug access. Protect permitted backend layout values with native `authMode` and group grants. Test the effective union of rights. Never grant every field sharing a prefix.
+1. Inspect existing groups first. If both [native group templates](https://docs.typo3.org/m/typo3/reference-coreapi/14.3/en-us/Administration/UserManagement/Groups/Index.html) are absent, use `ddev typo3 setup:begroups:default --no-interaction --groups Both`. For one missing template use `--groups Editor` or `--groups 'Advanced Editor'`. Adapt grants and mounts to the agreed roles. The Managing Editor group can inherit the restricted Editor group and receive explicit additions.
+2. Select DB mounts. Set owners, groups and page permissions for the appropriate branches. Grant content editing separately from writing `pages`, editing page properties, creating children and deleting pages. Review `TCEMAIN.permissions` and verify the resulting group and rights on new pages at several depths. Test moves both within and between parents.
+3. Grant only required modules, tables, CTypes, languages and fields. Use TCA exclusion and explicit field rights where needed, for example slug access. Protect permitted backend layout values with native `authMode` and group grants. Test the effective union of group rights and check individual assignments. Never grant every field sharing a prefix.
 4. Per type and role check individual block fields, variants, parent relation fields, child table writes, child editorial fields and visibility, FAL reference fields, metadata and image links. An element that can be created or copied may still have inaccessible fields. Change values, save and reopen the form. Verify persistence, relations and frontend output.
-5. Assign read-only file mounts for originals and documents and a separate writable upload area where required. Restrict file and folder permissions, allowing uploads such as `addFile` only where needed. Consider `options.defaultUploadFolder`. Remove overly broad template mounts.
-6. Create individual accounts through the backend or `ddev typo3 backend:user:create`. Store credentials privately. Test permitted and denied operations with separate users, not an administrator alone. Test native `starttime` and `endtime` at minute granularity. Warm anonymous caches before, during and after the window. TYPO3 14.3.14 uses minute-based access time. Do not promise second-level scheduling.
+5. Limit file mounts to approved folders. Grant file and folder operations separately, including `addFile` only where uploads are intended. Keep protected originals read-only. Consider `options.defaultUploadFolder` and remove overly broad template mounts.
+6. Create individual accounts through the backend or `ddev typo3 backend:user:create`. Store credentials privately. Test permitted and denied operations with separate users. Include another editor's records, protected branches, global records and files outside the assigned folders.
 
 [Native group permissions](https://docs.typo3.org/m/typo3/reference-coreapi/14.3/en-us/Administration/UserManagement/Groups/GroupPermissions.html) · [Page permissions](https://docs.typo3.org/m/typo3/reference-typoscript/14.3/en-us/PageTsconfig/TceMain.html) · [FAL permissions](https://docs.typo3.org/m/typo3/reference-coreapi/14.3/en-us/ApiOverview/Fal/Administration/Permissions.html)
 
 ## 5. Register and transfer production assets
 
-1. List actual rendered components, including nested UI. The [build contract](https://github.com/francisweber/Shorty-Core/blob/a3749d58821ec74871874a7ce1436e56e9e65e0e/docs/04-data-and-rendering.md#individual-component-css) adds `assets/component-<id>.css` for rendered components only. If coverage is missing, add an approved representative source case and rebuild. Never split the bundle, infer CSS ownership from selectors or regenerate CSS with AI.
+### Production inventory
+
+For an optional review, run one of these commands in the Shorty project. Both commands write a production build. Use the second as the final build when transferring individual component CSS. Keep any captured JSON outside the production directory.
+
+```sh
+npm exec -- shorty build --format json
+npm exec -- shorty build --component-css --format json
+```
+
+Check exit status 0 and the [Core result format](https://github.com/francisweber/Shorty-Core/blob/157bb20c1d3f5deb50ed2d20020a47b681655302/docs/06-machine-readable-tooling-contracts.md#67-json-result-envelope) (`schemaVersion: 1`, `command: "build"`, `ok: true`). Inspect diagnostics, `data.output`, `data.deploymentPath` and `data.pages`. For each page compare `pageId`, `filename`, `urlPath`, `assetBase` and rendered `components` against the approved baseline. A null `urlPath` for the error page is expected.
+
+A developer or optional AI agent can use these IDs to check CSS coverage. A component absent from this build may still be needed by another supported state. Inspect actual files, imports and global dependencies. The exporter does not consume this JSON or infer destinations. Review and approve the explicit asset plan separately.
+
+### Registration and approval
+
+1. List actual rendered components, including nested UI. The [build contract](https://github.com/francisweber/Shorty-Core/blob/157bb20c1d3f5deb50ed2d20020a47b681655302/docs/04-data-and-rendering.md#individual-component-css) adds `assets/component-<id>.css` for rendered components only. If coverage is missing, add an approved representative source case and rebuild. Never split the bundle, infer CSS ownership from selectors or regenerate CSS with AI.
 2. Map each production file to a confirmed source and destination. Keep shared UI and global resources once under `Resources/Public/`. Place block-owned assets under `ContentBlocks/ContentElements/<block>/assets/`. Leave development previews, Inspector, build configuration and uncompiled source out of TYPO3. Keep licenses with distributed assets.
 3. Inspect relative paths, fonts, URLs, module imports, dynamic imports, page entry points and initialization. Preserve bytes, paths and conditions where possible. If an entry only imports a self-initializing module, register the module once. Check multiple instances. If transformation is unavoidable, stop for a separately reviewed change. Never rebuild a library or silently patch the build.
 4. Run the [asset preview and approval procedure](ASSET-TRANSFER.md). Check the complete selected set, stop on conflicts and require explicit approval before applying the exact token. Save the preview privately for recovery. Verify bytes, evidence and subsequent skips.
@@ -135,10 +144,11 @@ Choose representative states by risk. A complete cross-product of all optional f
 
 - Compare the approved plan with actual areas, records, placement, sorting, reusability, local and shared partials, data owners and dependencies. Test creating, editing, copying, moving, deleting and restoring records. Visual parity alone is insufficient.
 - Create a regular page without selecting a layout. Check frame, navigation, footer, assets, wizard, type selection, placement and actual rendering of each approved native type. Test layout switching, independent areas and retained hidden records. Check mobile navigation, languages, missing translations and changed titles with warm caches.
-- Check the catalogue, previews and effective field rights with restricted users as described in [editorial access](#editorial-access). Reopen saved records, verify changes and prove denied writes. Check scheduled visibility.
+- Check the catalogue, previews and effective field rights with restricted users as described in [editorial access](#editorial-access). Reopen saved records, verify changes and prove denied writes. Check [scheduled visibility](TYPO3-STANDARD-PROFILE.md#publishing-and-scheduling) and copy behaviour. Verify protected parents and children on a disposable tree.
 - Exercise full and minimum valid content, removal of optional parts, empty, single and multiple items, conditional fields and invalid combinations. Check RTE semantics, heading hierarchy, one intended H1, anchors and internal links after moving, hiding or removing targets.
 - Add, replace and remove optional media. Check FAL metadata, crops, delivered sizes and links. Verify [collection invalidation](#grids-and-collections) at every identified sortable relation.
 - Use identical content, media, browser, viewport, pixel ratio, font readiness, animation and interaction state. Compare screenshots and dimensions at representative widths such as 390, 768, 1200, 1440 and 1920 CSS pixels. Explain known substitutions separately. Check narrow columns, overflow, spacing, focus, keyboard, touch, reduced motion, accessibility and performance. Check sliders with multiple instances and without JavaScript.
+- Check [error responses](TYPO3-STANDARD-PROFILE.md#error-pages), metadata, sharing images, redirects where configured and the sitemap. Compare [production performance](TYPO3-STANDARD-PROFILE.md#performance-and-quality) with the approved frontend.
 - Confirm successful fresh setup and asset publication, correct order, no duplicate loads, missing resources or unexpected console errors. Compare source, target, recorded and HTTP SHA-256 values. Exercise a controlled update and conflict. Verify independence with the frontend tools stopped.
 - [Restore](TYPO3-INIT.md#restore-an-integrated-site) the approved project into a separate database from a clean copy with matching lock, files, records and media. Check routing, editing, pages, references, assets and cache behaviour.
 
