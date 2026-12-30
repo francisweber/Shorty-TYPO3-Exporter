@@ -6,7 +6,7 @@ Preserve your design. Make your content editable.
 
 Turn the templates, styles and scripts of a [Shorty](https://github.com/francisweber/Shorty-Core) project into a TYPO3 website your editors can manage. Shorty is a frontend toolkit for building websites from reusable components.
 
-![Studio North frontend → Shorty TYPO3 Exporter → TYPO3 backend with editable Page intro, Text and image, and Project cards elements.](docs/assets/shorty-typo3-workflow.svg)
+![Shorty TYPO3 Exporter turns the nordost frontend into editable TYPO3 content, illustrated with Hero, Booking and House gallery.](docs/assets/shorty-typo3-workflow.svg)
 
 The **command-line tool** sets up TYPO3 and transfers approved assets. **You decide** how each component becomes an editable content element, working manually or with an AI agent of your choice.
 
